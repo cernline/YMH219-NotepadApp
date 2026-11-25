@@ -148,6 +148,7 @@ namespace NotepadApp
             btnEkle.TabIndex = 11;
             btnEkle.Text = "Ekle";
             btnEkle.UseVisualStyleBackColor = true;
+            btnEkle.Click += btnEkle_Click;
             //
             // btnGuncelle
             //
