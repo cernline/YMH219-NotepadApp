@@ -1,38 +1,229 @@
-﻿namespace NotepadApp;
-
-partial class Form1
+namespace NotepadApp
 {
-    /// <summary>
-    ///  Required designer variable.
-    /// </summary>
-    private System.ComponentModel.IContainer components = null;
-
-    /// <summary>
-    ///  Clean up any resources being used.
-    /// </summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-    protected override void Dispose(bool disposing)
+    partial class Form1
     {
-        if (disposing && (components != null))
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
         {
-            components.Dispose();
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
         }
-        base.Dispose(disposing);
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            menuStrip1 = new MenuStrip();
+            mnuDosya = new ToolStripMenuItem();
+            mnuCikis = new ToolStripMenuItem();
+            lblNotlar = new Label();
+            lstNotlar = new ListBox();
+            lblSayi = new Label();
+            lblBaslik = new Label();
+            txtBaslik = new TextBox();
+            lblIcerik = new Label();
+            txtIcerik = new TextBox();
+            lblTarih = new Label();
+            btnYeni = new Button();
+            btnEkle = new Button();
+            btnGuncelle = new Button();
+            btnSil = new Button();
+            lblDurum = new Label();
+            menuStrip1.SuspendLayout();
+            SuspendLayout();
+            //
+            // menuStrip1
+            //
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuDosya });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(860, 28);
+            menuStrip1.TabIndex = 0;
+            //
+            // mnuDosya
+            //
+            mnuDosya.DropDownItems.AddRange(new ToolStripItem[] { mnuCikis });
+            mnuDosya.Name = "mnuDosya";
+            mnuDosya.Size = new Size(57, 24);
+            mnuDosya.Text = "Dosya";
+            //
+            // mnuCikis
+            //
+            mnuCikis.Name = "mnuCikis";
+            mnuCikis.Size = new Size(250, 26);
+            mnuCikis.Text = "Çıkış";
+            mnuCikis.Click += mnuCikis_Click;
+            //
+            // lblNotlar
+            //
+            lblNotlar.AutoSize = true;
+            lblNotlar.Location = new Point(12, 40);
+            lblNotlar.Name = "lblNotlar";
+            lblNotlar.Size = new Size(50, 20);
+            lblNotlar.TabIndex = 1;
+            lblNotlar.Text = "Notlar";
+            //
+            // lstNotlar
+            //
+            lstNotlar.FormattingEnabled = true;
+            lstNotlar.IntegralHeight = false;
+            lstNotlar.Location = new Point(12, 70);
+            lstNotlar.Name = "lstNotlar";
+            lstNotlar.Size = new Size(270, 410);
+            lstNotlar.TabIndex = 3;
+            //
+            // lblSayi
+            //
+            lblSayi.AutoSize = true;
+            lblSayi.Location = new Point(12, 486);
+            lblSayi.Name = "lblSayi";
+            lblSayi.Size = new Size(97, 20);
+            lblSayi.TabIndex = 4;
+            lblSayi.Text = "Toplam: 0 not";
+            //
+            // lblBaslik
+            //
+            lblBaslik.AutoSize = true;
+            lblBaslik.Location = new Point(300, 40);
+            lblBaslik.Name = "lblBaslik";
+            lblBaslik.Size = new Size(50, 20);
+            lblBaslik.TabIndex = 5;
+            lblBaslik.Text = "Başlık:";
+            //
+            // txtBaslik
+            //
+            txtBaslik.Location = new Point(300, 64);
+            txtBaslik.MaxLength = 100;
+            txtBaslik.Name = "txtBaslik";
+            txtBaslik.Size = new Size(548, 27);
+            txtBaslik.TabIndex = 6;
+            //
+            // lblIcerik
+            //
+            lblIcerik.AutoSize = true;
+            lblIcerik.Location = new Point(300, 100);
+            lblIcerik.Name = "lblIcerik";
+            lblIcerik.Size = new Size(52, 20);
+            lblIcerik.TabIndex = 7;
+            lblIcerik.Text = "İçerik:";
+            //
+            // txtIcerik
+            //
+            txtIcerik.AcceptsReturn = true;
+            txtIcerik.Location = new Point(300, 124);
+            txtIcerik.Multiline = true;
+            txtIcerik.Name = "txtIcerik";
+            txtIcerik.ScrollBars = ScrollBars.Vertical;
+            txtIcerik.Size = new Size(548, 316);
+            txtIcerik.TabIndex = 8;
+            //
+            // lblTarih
+            //
+            lblTarih.AutoSize = true;
+            lblTarih.ForeColor = SystemColors.GrayText;
+            lblTarih.Location = new Point(300, 448);
+            lblTarih.Name = "lblTarih";
+            lblTarih.Size = new Size(0, 20);
+            lblTarih.TabIndex = 9;
+            //
+            // btnYeni
+            //
+            btnYeni.Location = new Point(300, 478);
+            btnYeni.Name = "btnYeni";
+            btnYeni.Size = new Size(100, 34);
+            btnYeni.TabIndex = 10;
+            btnYeni.Text = "Yeni Not";
+            btnYeni.UseVisualStyleBackColor = true;
+            //
+            // btnEkle
+            //
+            btnEkle.Location = new Point(408, 478);
+            btnEkle.Name = "btnEkle";
+            btnEkle.Size = new Size(100, 34);
+            btnEkle.TabIndex = 11;
+            btnEkle.Text = "Ekle";
+            btnEkle.UseVisualStyleBackColor = true;
+            //
+            // btnGuncelle
+            //
+            btnGuncelle.Location = new Point(516, 478);
+            btnGuncelle.Name = "btnGuncelle";
+            btnGuncelle.Size = new Size(100, 34);
+            btnGuncelle.TabIndex = 12;
+            btnGuncelle.Text = "Güncelle";
+            btnGuncelle.UseVisualStyleBackColor = true;
+            //
+            // btnSil
+            //
+            btnSil.Location = new Point(624, 478);
+            btnSil.Name = "btnSil";
+            btnSil.Size = new Size(100, 34);
+            btnSil.TabIndex = 13;
+            btnSil.Text = "Sil";
+            btnSil.UseVisualStyleBackColor = true;
+            //
+            // lblDurum
+            //
+            lblDurum.AutoSize = true;
+            lblDurum.Location = new Point(12, 524);
+            lblDurum.Name = "lblDurum";
+            lblDurum.Size = new Size(97, 20);
+            lblDurum.TabIndex = 14;
+            lblDurum.Text = "Durum: Hazır";
+            //
+            // Form1
+            //
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(860, 556);
+            Controls.Add(lblDurum);
+            Controls.Add(btnSil);
+            Controls.Add(btnGuncelle);
+            Controls.Add(btnEkle);
+            Controls.Add(btnYeni);
+            Controls.Add(lblTarih);
+            Controls.Add(txtIcerik);
+            Controls.Add(lblIcerik);
+            Controls.Add(txtBaslik);
+            Controls.Add(lblBaslik);
+            Controls.Add(lblSayi);
+            Controls.Add(lstNotlar);
+            Controls.Add(lblNotlar);
+            Controls.Add(menuStrip1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MainMenuStrip = menuStrip1;
+            MaximizeBox = false;
+            Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Not Defteri";
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem mnuDosya;
+        private ToolStripMenuItem mnuCikis;
+        private Label lblNotlar;
+        private ListBox lstNotlar;
+        private Label lblSayi;
+        private Label lblBaslik;
+        private TextBox txtBaslik;
+        private Label lblIcerik;
+        private TextBox txtIcerik;
+        private Label lblTarih;
+        private Button btnYeni;
+        private Button btnEkle;
+        private Button btnGuncelle;
+        private Button btnSil;
+        private Label lblDurum;
     }
-
-    #region Windows Form Designer generated code
-
-    /// <summary>
-    ///  Required method for Designer support - do not modify
-    ///  the contents of this method with the code editor.
-    /// </summary>
-    private void InitializeComponent()
-    {
-        components = new System.ComponentModel.Container();
-        AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(800, 450);
-        Text = "Form1";
-    }
-
-    #endregion
 }
