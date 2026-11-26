@@ -16,6 +16,14 @@ namespace NotepadApp
             DuzenlemeTarihi = OlusturmaTarihi;
         }
 
+        // Başlık ya da içerik değiştiğinde düzenleme tarihi de güncelleniyor.
+        public void Guncelle(string baslik, string icerik)
+        {
+            Baslik = baslik;
+            Icerik = icerik;
+            DuzenlemeTarihi = DateTime.Now;
+        }
+
         // ListBox notu başlığıyla göstersin diye.
         public override string ToString()
         {

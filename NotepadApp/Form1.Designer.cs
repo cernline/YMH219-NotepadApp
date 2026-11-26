@@ -76,6 +76,7 @@ namespace NotepadApp
             lstNotlar.Name = "lstNotlar";
             lstNotlar.Size = new Size(270, 410);
             lstNotlar.TabIndex = 3;
+            lstNotlar.SelectedIndexChanged += lstNotlar_SelectedIndexChanged;
             //
             // lblSayi
             //
@@ -139,6 +140,7 @@ namespace NotepadApp
             btnYeni.TabIndex = 10;
             btnYeni.Text = "Yeni Not";
             btnYeni.UseVisualStyleBackColor = true;
+            btnYeni.Click += btnYeni_Click;
             //
             // btnEkle
             //
@@ -158,6 +160,7 @@ namespace NotepadApp
             btnGuncelle.TabIndex = 12;
             btnGuncelle.Text = "Güncelle";
             btnGuncelle.UseVisualStyleBackColor = true;
+            btnGuncelle.Click += btnGuncelle_Click;
             //
             // btnSil
             //

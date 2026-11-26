@@ -13,7 +13,8 @@ namespace NotepadApp
 
         // ---- Listeleme ----
 
-        private void ListeyiYenile()
+        // Liste her değişiklikte yeniden dolduruluyor, istenen not tekrar seçili hale getiriliyor.
+        private void ListeyiYenile(Not? secilecek = null)
         {
             lstNotlar.BeginUpdate();
             lstNotlar.Items.Clear();
@@ -23,10 +24,45 @@ namespace NotepadApp
             }
             lstNotlar.EndUpdate();
 
+            if (secilecek != null && lstNotlar.Items.Contains(secilecek))
+            {
+                lstNotlar.SelectedItem = secilecek;
+            }
+
             lblSayi.Text = "Toplam: " + notlar.Count + " not";
         }
 
+        // Listeden seçilen not başlık ve içerik alanlarına getiriliyor.
+        private void lstNotlar_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Not? secili = lstNotlar.SelectedItem as Not;
+            if (secili == null)
+            {
+                return;
+            }
+
+            txtBaslik.Text = secili.Baslik;
+            txtIcerik.Text = secili.Icerik;
+            lblTarih.Text = "Oluşturma: " + secili.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm")
+                + "     Düzenleme: " + secili.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm");
+        }
+
         // ---- Ekleme, düzenleme, silme ----
+
+        private void btnYeni_Click(object sender, EventArgs e)
+        {
+            AlanlariTemizle();
+            txtBaslik.Focus();
+        }
+
+        // Seçim kaldırılıp alanlar boşaltılıyor, böylece yeni bir not yazılabiliyor.
+        private void AlanlariTemizle()
+        {
+            lstNotlar.ClearSelected();
+            txtBaslik.Clear();
+            txtIcerik.Clear();
+            lblTarih.Text = "";
+        }
 
         private void btnEkle_Click(object sender, EventArgs e)
         {
@@ -40,9 +76,28 @@ namespace NotepadApp
             Not yeni = new Not(baslik, txtIcerik.Text);
             notlar.Add(yeni);
             lblDurum.Text = "Durum: Not eklendi";
-            txtBaslik.Clear();
-            txtIcerik.Clear();
-            ListeyiYenile();
+            ListeyiYenile(yeni);
+        }
+
+        private void btnGuncelle_Click(object sender, EventArgs e)
+        {
+            Not? secili = lstNotlar.SelectedItem as Not;
+            if (secili == null)
+            {
+                MessageBox.Show("Güncellemek için listeden bir not seçin.", "Uyarı");
+                return;
+            }
+
+            string baslik = txtBaslik.Text.Trim();
+            if (baslik == "")
+            {
+                MessageBox.Show("Başlık boş bırakılamaz.", "Uyarı");
+                return;
+            }
+
+            secili.Guncelle(baslik, txtIcerik.Text);
+            lblDurum.Text = "Durum: Not güncellendi";
+            ListeyiYenile(secili);
         }
 
         private void mnuCikis_Click(object sender, EventArgs e)
