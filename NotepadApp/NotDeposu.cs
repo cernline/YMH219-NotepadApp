@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Unicode;
@@ -64,6 +65,17 @@ namespace NotepadApp
             string yedek = Path.ChangeExtension(DosyaYolu, ".bozuk.json");
             File.Copy(DosyaYolu, yedek, true);
             return yedek;
+        }
+
+        // Not, başlığı ve tarihleriyle birlikte düz metin dosyasına yazılıyor.
+        public static void TxtOlarakKaydet(Not not, string yol)
+        {
+            using StreamWriter yazici = new StreamWriter(yol, false, Encoding.UTF8);
+            yazici.WriteLine(not.Baslik);
+            yazici.WriteLine("Oluşturma: " + not.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm"));
+            yazici.WriteLine("Düzenleme: " + not.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm"));
+            yazici.WriteLine();
+            yazici.Write(not.Icerik);
         }
     }
 }

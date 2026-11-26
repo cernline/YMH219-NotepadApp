@@ -196,6 +196,48 @@ namespace NotepadApp
             ListeyiYenile();
         }
 
+        private void mnuDisaAktar_Click(object sender, EventArgs e)
+        {
+            Not? secili = lstNotlar.SelectedItem as Not;
+            if (secili == null)
+            {
+                MessageBox.Show("Dışa aktarmak için listeden bir not seçin.", "Uyarı");
+                return;
+            }
+
+            using SaveFileDialog dosyaKaydet = new SaveFileDialog();
+            dosyaKaydet.Filter = "Metin dosyası|*.txt";
+            dosyaKaydet.FileName = DosyaAdinaCevir(secili.Baslik);
+            if (dosyaKaydet.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                NotDeposu.TxtOlarakKaydet(secili, dosyaKaydet.FileName);
+                lblDurum.Text = "Durum: Not " + Path.GetFileName(dosyaKaydet.FileName) + " dosyasına aktarıldı";
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Dosya yazılamadı: " + ex.Message, "Dışa Aktarma Hatası");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show("Seçilen konuma yazma izni yok: " + ex.Message, "Dışa Aktarma Hatası");
+            }
+        }
+
+        // Başlıkta dosya adında kullanılamayan karakterler varsa alt çizgiyle değiştiriliyor.
+        private static string DosyaAdinaCevir(string baslik)
+        {
+            foreach (char karakter in Path.GetInvalidFileNameChars())
+            {
+                baslik = baslik.Replace(karakter, '_');
+            }
+            return baslik + ".txt";
+        }
+
         private void mnuCikis_Click(object sender, EventArgs e)
         {
             Close();
