@@ -8,6 +8,11 @@ namespace NotepadApp
         public DateTime OlusturmaTarihi { get; set; }
         public DateTime DuzenlemeTarihi { get; set; }
 
+        // JSON dosyasından okunurken nesne bu kurucuyla oluşturuluyor, özellikler sonra dolduruluyor.
+        public Not()
+        {
+        }
+
         public Not(string baslik, string icerik)
         {
             Baslik = baslik;

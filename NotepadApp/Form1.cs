@@ -3,11 +3,12 @@ namespace NotepadApp
 {
     public partial class Form1 : Form
     {
-        private readonly List<Not> notlar = new List<Not>();
+        private readonly NotDeposu depo;
 
         public Form1()
         {
             InitializeComponent();
+            depo = new NotDeposu(Path.Combine(Application.StartupPath, "notlar.json"));
             ListeyiYenile();
         }
 
@@ -18,7 +19,7 @@ namespace NotepadApp
         {
             lstNotlar.BeginUpdate();
             lstNotlar.Items.Clear();
-            foreach (Not not in notlar)
+            foreach (Not not in depo.Notlar)
             {
                 lstNotlar.Items.Add(not);
             }
@@ -29,7 +30,7 @@ namespace NotepadApp
                 lstNotlar.SelectedItem = secilecek;
             }
 
-            lblSayi.Text = "Toplam: " + notlar.Count + " not";
+            lblSayi.Text = "Toplam: " + depo.Notlar.Count + " not";
         }
 
         // Listeden seçilen not başlık ve içerik alanlarına getiriliyor.
@@ -74,7 +75,7 @@ namespace NotepadApp
             }
 
             Not yeni = new Not(baslik, txtIcerik.Text);
-            notlar.Add(yeni);
+            depo.Ekle(yeni);
             lblDurum.Text = "Durum: Not eklendi";
             ListeyiYenile(yeni);
         }
@@ -116,10 +117,39 @@ namespace NotepadApp
                 return;
             }
 
-            notlar.Remove(secili);
+            depo.Sil(secili);
             lblDurum.Text = "Durum: Not silindi";
             AlanlariTemizle();
             ListeyiYenile();
+        }
+
+        // ---- Dosya işlemleri ----
+
+        private void mnuKaydet_Click(object sender, EventArgs e)
+        {
+            NotlariKaydet();
+        }
+
+        // Kaydetme başarısız olursa false dönüyor.
+        private bool NotlariKaydet()
+        {
+            try
+            {
+                depo.Kaydet();
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Notlar kaydedilemedi: " + ex.Message, "Kaydetme Hatası");
+                return false;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show("Notlar kaydedilemedi, dosyaya yazma izni yok: " + ex.Message, "Kaydetme Hatası");
+                return false;
+            }
+
+            lblDurum.Text = "Durum: Notlar kaydedildi";
+            return true;
         }
 
         private void mnuCikis_Click(object sender, EventArgs e)
