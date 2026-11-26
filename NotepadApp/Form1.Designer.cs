@@ -20,6 +20,7 @@ namespace NotepadApp
             menuStrip1 = new MenuStrip();
             mnuDosya = new ToolStripMenuItem();
             mnuKaydet = new ToolStripMenuItem();
+            mnuYukle = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             mnuCikis = new ToolStripMenuItem();
             lblNotlar = new Label();
@@ -49,7 +50,7 @@ namespace NotepadApp
             //
             // mnuDosya
             //
-            mnuDosya.DropDownItems.AddRange(new ToolStripItem[] { mnuKaydet, toolStripSeparator1, mnuCikis });
+            mnuDosya.DropDownItems.AddRange(new ToolStripItem[] { mnuKaydet, mnuYukle, toolStripSeparator1, mnuCikis });
             mnuDosya.Name = "mnuDosya";
             mnuDosya.Size = new Size(57, 24);
             mnuDosya.Text = "Dosya";
@@ -61,6 +62,13 @@ namespace NotepadApp
             mnuKaydet.Size = new Size(250, 26);
             mnuKaydet.Text = "Kaydet";
             mnuKaydet.Click += mnuKaydet_Click;
+            //
+            // mnuYukle
+            //
+            mnuYukle.Name = "mnuYukle";
+            mnuYukle.Size = new Size(250, 26);
+            mnuYukle.Text = "Yükle";
+            mnuYukle.Click += mnuYukle_Click;
             //
             // toolStripSeparator1
             //
@@ -232,6 +240,7 @@ namespace NotepadApp
         private MenuStrip menuStrip1;
         private ToolStripMenuItem mnuDosya;
         private ToolStripMenuItem mnuKaydet;
+        private ToolStripMenuItem mnuYukle;
         private ToolStripSeparator toolStripSeparator1;
         private ToolStripMenuItem mnuCikis;
         private Label lblNotlar;

@@ -1,3 +1,4 @@
+using System.Text.Json;
 
 namespace NotepadApp
 {
@@ -9,7 +10,7 @@ namespace NotepadApp
         {
             InitializeComponent();
             depo = new NotDeposu(Path.Combine(Application.StartupPath, "notlar.json"));
-            ListeyiYenile();
+            NotlariYukle(false);
         }
 
         // ---- Listeleme ----
@@ -150,6 +151,49 @@ namespace NotepadApp
 
             lblDurum.Text = "Durum: Notlar kaydedildi";
             return true;
+        }
+
+        private void mnuYukle_Click(object sender, EventArgs e)
+        {
+            NotlariYukle(true);
+        }
+
+        // Uygulama açılırken de çağrılıyor; dosya henüz yoksa açılışta uyarı gösterilmiyor.
+        private void NotlariYukle(bool dosyaYoksaUyar)
+        {
+            try
+            {
+                depo.Yukle();
+                lblDurum.Text = "Durum: Notlar yüklendi";
+            }
+            catch (FileNotFoundException)
+            {
+                if (dosyaYoksaUyar)
+                {
+                    MessageBox.Show("Kayıtlı not dosyası bulunamadı:\n" + depo.DosyaYolu, "Yükleme Hatası");
+                }
+                lblDurum.Text = "Durum: Kayıtlı not yok";
+            }
+            catch (JsonException)
+            {
+                string yedek = depo.BozukDosyayiYedekle();
+                MessageBox.Show("Not dosyası bozuk olduğu için okunamadı. Eski dosya " + Path.GetFileName(yedek)
+                    + " adıyla saklandı.", "Yükleme Hatası");
+                lblDurum.Text = "Durum: Not dosyası okunamadı";
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Not dosyası okunamadı: " + ex.Message, "Yükleme Hatası");
+                lblDurum.Text = "Durum: Not dosyası okunamadı";
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show("Not dosyasını okuma izni yok: " + ex.Message, "Yükleme Hatası");
+                lblDurum.Text = "Durum: Not dosyası okunamadı";
+            }
+
+            AlanlariTemizle();
+            ListeyiYenile();
         }
 
         private void mnuCikis_Click(object sender, EventArgs e)
