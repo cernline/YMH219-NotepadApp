@@ -100,6 +100,28 @@ namespace NotepadApp
             ListeyiYenile(secili);
         }
 
+        private void btnSil_Click(object sender, EventArgs e)
+        {
+            Not? secili = lstNotlar.SelectedItem as Not;
+            if (secili == null)
+            {
+                MessageBox.Show("Silmek için listeden bir not seçin.", "Uyarı");
+                return;
+            }
+
+            DialogResult cevap = MessageBox.Show("\"" + secili.Baslik + "\" notu silinsin mi?", "Notu Sil",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (cevap != DialogResult.Yes)
+            {
+                return;
+            }
+
+            notlar.Remove(secili);
+            lblDurum.Text = "Durum: Not silindi";
+            AlanlariTemizle();
+            ListeyiYenile();
+        }
+
         private void mnuCikis_Click(object sender, EventArgs e)
         {
             Close();

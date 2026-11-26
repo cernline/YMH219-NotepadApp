@@ -170,6 +170,7 @@ namespace NotepadApp
             btnSil.TabIndex = 13;
             btnSil.Text = "Sil";
             btnSil.UseVisualStyleBackColor = true;
+            btnSil.Click += btnSil_Click;
             //
             // lblDurum
             //
