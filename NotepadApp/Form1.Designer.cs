@@ -24,7 +24,8 @@ namespace NotepadApp
             mnuDisaAktar = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             mnuCikis = new ToolStripMenuItem();
-            lblNotlar = new Label();
+            lblAra = new Label();
+            txtAra = new TextBox();
             lstNotlar = new ListBox();
             lblSayi = new Label();
             lblBaslik = new Label();
@@ -90,14 +91,22 @@ namespace NotepadApp
             mnuCikis.Text = "Çıkış";
             mnuCikis.Click += mnuCikis_Click;
             //
-            // lblNotlar
+            // lblAra
             //
-            lblNotlar.AutoSize = true;
-            lblNotlar.Location = new Point(12, 40);
-            lblNotlar.Name = "lblNotlar";
-            lblNotlar.Size = new Size(50, 20);
-            lblNotlar.TabIndex = 1;
-            lblNotlar.Text = "Notlar";
+            lblAra.AutoSize = true;
+            lblAra.Location = new Point(12, 40);
+            lblAra.Name = "lblAra";
+            lblAra.Size = new Size(34, 20);
+            lblAra.TabIndex = 1;
+            lblAra.Text = "Ara:";
+            //
+            // txtAra
+            //
+            txtAra.Location = new Point(52, 37);
+            txtAra.Name = "txtAra";
+            txtAra.Size = new Size(230, 27);
+            txtAra.TabIndex = 2;
+            txtAra.TextChanged += txtAra_TextChanged;
             //
             // lstNotlar
             //
@@ -229,7 +238,8 @@ namespace NotepadApp
             Controls.Add(lblBaslik);
             Controls.Add(lblSayi);
             Controls.Add(lstNotlar);
-            Controls.Add(lblNotlar);
+            Controls.Add(txtAra);
+            Controls.Add(lblAra);
             Controls.Add(menuStrip1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MainMenuStrip = menuStrip1;
@@ -252,7 +262,8 @@ namespace NotepadApp
         private ToolStripMenuItem mnuDisaAktar;
         private ToolStripSeparator toolStripSeparator1;
         private ToolStripMenuItem mnuCikis;
-        private Label lblNotlar;
+        private Label lblAra;
+        private TextBox txtAra;
         private ListBox lstNotlar;
         private Label lblSayi;
         private Label lblBaslik;

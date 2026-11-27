@@ -18,11 +18,16 @@ namespace NotepadApp
         // Liste her değişiklikte yeniden dolduruluyor, istenen not tekrar seçili hale getiriliyor.
         private void ListeyiYenile(Not? secilecek = null)
         {
+            string aranan = txtAra.Text.Trim();
             lstNotlar.BeginUpdate();
             lstNotlar.Items.Clear();
             foreach (Not not in depo.Notlar)
             {
-                lstNotlar.Items.Add(not);
+                // Arama kutusu doluysa yalnızca eşleşen notlar gösteriliyor.
+                if (aranan == "" || not.Iceriyor(aranan))
+                {
+                    lstNotlar.Items.Add(not);
+                }
             }
             lstNotlar.EndUpdate();
 
@@ -31,7 +36,14 @@ namespace NotepadApp
                 lstNotlar.SelectedItem = secilecek;
             }
 
-            lblSayi.Text = "Toplam: " + depo.Notlar.Count + " not";
+            lblSayi.Text = aranan == ""
+                ? "Toplam: " + depo.Notlar.Count + " not"
+                : "Bulunan: " + lstNotlar.Items.Count + " / " + depo.Notlar.Count + " not";
+        }
+
+        private void txtAra_TextChanged(object sender, EventArgs e)
+        {
+            ListeyiYenile(lstNotlar.SelectedItem as Not);
         }
 
         // Listeden seçilen not başlık ve içerik alanlarına getiriliyor.

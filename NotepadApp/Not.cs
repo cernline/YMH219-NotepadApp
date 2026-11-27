@@ -29,6 +29,13 @@ namespace NotepadApp
             DuzenlemeTarihi = DateTime.Now;
         }
 
+        // Arama büyük/küçük harfe bakmadan hem başlıkta hem içerikte yapılıyor.
+        public bool Iceriyor(string aranan)
+        {
+            return Baslik.Contains(aranan, StringComparison.CurrentCultureIgnoreCase)
+                || Icerik.Contains(aranan, StringComparison.CurrentCultureIgnoreCase);
+        }
+
         // ListBox notu başlığıyla göstersin diye.
         public override string ToString()
         {
