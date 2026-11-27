@@ -247,6 +247,7 @@ namespace NotepadApp
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Not Defteri";
+            FormClosing += Form1_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);

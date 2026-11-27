@@ -5,6 +5,7 @@ namespace NotepadApp
     public partial class Form1 : Form
     {
         private readonly NotDeposu depo;
+        private bool degisiklikVar;
 
         public Form1()
         {
@@ -89,7 +90,7 @@ namespace NotepadApp
 
             Not yeni = new Not(baslik, txtIcerik.Text);
             depo.Ekle(yeni);
-            lblDurum.Text = "Durum: Not eklendi";
+            DegisiklikOldu("Not eklendi");
             ListeyiYenile(yeni);
         }
 
@@ -110,7 +111,7 @@ namespace NotepadApp
             }
 
             secili.Guncelle(baslik, txtIcerik.Text);
-            lblDurum.Text = "Durum: Not güncellendi";
+            DegisiklikOldu("Not güncellendi");
             ListeyiYenile(secili);
         }
 
@@ -131,9 +132,16 @@ namespace NotepadApp
             }
 
             depo.Sil(secili);
-            lblDurum.Text = "Durum: Not silindi";
+            DegisiklikOldu("Not silindi");
             AlanlariTemizle();
             ListeyiYenile();
+        }
+
+        // Kaydedilmemiş değişiklik olduğu durum etiketinde gösteriliyor.
+        private void DegisiklikOldu(string mesaj)
+        {
+            degisiklikVar = true;
+            lblDurum.Text = "Durum: " + mesaj + " (kaydedilmedi)";
         }
 
         // ---- Dosya işlemleri ----
@@ -161,12 +169,22 @@ namespace NotepadApp
                 return false;
             }
 
+            degisiklikVar = false;
             lblDurum.Text = "Durum: Notlar kaydedildi";
             return true;
         }
 
         private void mnuYukle_Click(object sender, EventArgs e)
         {
+            if (degisiklikVar)
+            {
+                DialogResult cevap = MessageBox.Show("Kaydedilmemiş değişiklikler kaybolacak. Notlar dosyadan yeniden yüklensin mi?",
+                    "Yükle", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (cevap != DialogResult.Yes)
+                {
+                    return;
+                }
+            }
             NotlariYukle(true);
         }
 
@@ -204,6 +222,7 @@ namespace NotepadApp
                 lblDurum.Text = "Durum: Not dosyası okunamadı";
             }
 
+            degisiklikVar = false;
             AlanlariTemizle();
             ListeyiYenile();
         }
@@ -253,6 +272,26 @@ namespace NotepadApp
         private void mnuCikis_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        // Kaydedilmemiş değişiklik varsa kapatmadan önce kullanıcıya soruluyor.
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!degisiklikVar)
+            {
+                return;
+            }
+
+            DialogResult cevap = MessageBox.Show("Kaydedilmemiş değişiklikler var. Kapatmadan önce kaydedilsin mi?",
+                "Not Defteri", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+            if (cevap == DialogResult.Cancel)
+            {
+                e.Cancel = true;
+            }
+            else if (cevap == DialogResult.Yes && !NotlariKaydet())
+            {
+                e.Cancel = true;
+            }
         }
     }
 }
